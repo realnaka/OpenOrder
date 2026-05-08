@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discussion / Question
+    url: https://github.com/realnaka/OpenOrder/discussions
+    about: Ask a usage question, share a customization, or discuss the LLM Wiki pattern
+  - name: 📖 Karpathy LLM Wiki gist (the inspiration)
+    url: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+    about: Read the original idea OpenOrder is built on

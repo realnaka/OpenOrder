@@ -1,0 +1,52 @@
+name: 🤖 Agent Compatibility Report
+description: Report success / failure of OpenOrder with a new or untested AI agent
+title: "[compat] OpenOrder + "
+labels: ["compatibility"]
+body:
+  - type: input
+    id: agent_name
+    attributes:
+      label: Agent name + URL
+      placeholder: "e.g. Goose (https://github.com/block/goose)"
+    validations:
+      required: true
+  - type: input
+    id: agent_version
+    attributes:
+      label: Agent version tested
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - "✅ Works out of the box (auto-detected by install.sh)"
+        - "⚠️ Works with manual setup (please describe)"
+        - "❌ Does not work (please describe blocker)"
+    validations:
+      required: true
+  - type: textarea
+    id: install_path
+    attributes:
+      label: Where did the skill need to be installed?
+      placeholder: |
+        e.g. ~/.config/goose/skills/openorder/
+        or per-project AGENTS.md symlink
+    validations:
+      required: true
+  - type: textarea
+    id: trigger_test
+    attributes:
+      label: Did automatic triggering work?
+      placeholder: |
+        Test prompt: "What's NVDA trading at?"
+        Expected: agent reads ~/openorder/INDEX.md before answering
+        Observed: ...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Anything we should add to docs/compatibility.md or install.sh?

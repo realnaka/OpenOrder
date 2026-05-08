@@ -1,0 +1,52 @@
+name: 🌍 New Domain Template
+description: Contribute a customization of OpenOrder for a non-investment domain (crypto, biotech, real estate, journaling, team wiki, etc.)
+title: "[domain] OpenOrder for "
+labels: ["domain", "templates"]
+body:
+  - type: input
+    id: domain_name
+    attributes:
+      label: Domain
+      placeholder: "e.g. crypto, biotech, academic literature, personal journaling"
+    validations:
+      required: true
+  - type: textarea
+    id: trigger_keywords
+    attributes:
+      label: Trigger keywords
+      description: What should auto-trigger the skill in this domain? (replaces SKILL.md Section 3)
+      placeholder: |
+        e.g. for crypto:
+        - tickers: BTC, ETH, SOL, ...
+        - protocols: Aave, Hyperliquid, dYdX, ...
+        - concepts: TVL, FDV, restaking, perp DEX, ...
+    validations:
+      required: true
+  - type: textarea
+    id: entity_template
+    attributes:
+      label: Entity template diff
+      description: How does your equivalent of `companies/{TICKER}.md` differ?
+      placeholder: |
+        e.g. for crypto entities/{TOKEN}.md:
+        - tokenomics section instead of segment breakdown
+        - on-chain metrics (TVL, fees, unique users)
+        - governance/proposal log
+    validations:
+      required: true
+  - type: textarea
+    id: framework_examples
+    attributes:
+      label: Framework examples in your domain
+      placeholder: |
+        e.g. frameworks/protocol-revenue-quality.md
+        e.g. frameworks/token-supply-overhang.md
+    validations:
+      required: false
+  - type: textarea
+    id: pr_link
+    attributes:
+      label: Draft PR link (optional)
+      description: If you've already drafted the templates, link a PR adding them under examples/domains/{your-domain}/
+    validations:
+      required: false

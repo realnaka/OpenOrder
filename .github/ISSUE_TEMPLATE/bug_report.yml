@@ -1,0 +1,78 @@
+name: 🐛 Bug Report
+description: Something is broken in the skill or installer
+title: "[bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a report. Please include enough detail for us to reproduce.
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Which agent?
+      options:
+        - Claude Code
+        - Cursor
+        - Codex CLI
+        - Hermes Agent
+        - OpenCode
+        - OpenClaw
+        - Aider
+        - Cline / Roo Code
+        - Other (specify in description)
+    validations:
+      required: true
+  - type: input
+    id: agent_version
+    attributes:
+      label: Agent version
+      placeholder: "e.g. Claude Code v0.5.x, Cursor 1.x, Codex CLI v2026.x"
+    validations:
+      required: false
+  - type: input
+    id: openorder_version
+    attributes:
+      label: OpenOrder version / commit
+      placeholder: "e.g. v1.0.0 or commit sha"
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Describe the bug. If the skill failed to trigger, paste the prompt that should have triggered it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Run `./install.sh`
+        2. Open Claude Code
+        3. Say "..."
+        4. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS: macOS 25.x / Ubuntu 24.04 / WSL2 / ...
+        - Shell: zsh / bash
+        - $OPENORDER_HOME: ~/openorder
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell
