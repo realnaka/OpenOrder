@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local test installs (should never be committed)
+*.local
+test-wiki/
+
+# Obsidian (if user opens repo as a vault)
+.obsidian/workspace*
+.obsidian/cache/
+.trash/
+
+# Temp / backup
+*.tmp
+*.bak
+
+# Sensitive (defense in depth — should never live here, but just in case)
+*.env
+.env*
+secrets.*
+*.pem
+*.key
